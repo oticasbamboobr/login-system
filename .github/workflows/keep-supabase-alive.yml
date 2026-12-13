@@ -2,7 +2,7 @@ name: Keep Supabase Alive
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '13 */2 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,12 +16,15 @@ jobs:
         env:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: |
-          STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
-            -H "apikey: $SUPABASE_KEY" \
-            -H "Authorization: Bearer $SUPABASE_KEY" \
-            "https://dvgglikbahumgfjuzben.supabase.co/rest/v1/app_data?select=key&limit=1")
-          echo "Status HTTP: $STATUS"
-          test "$STATUS" = "200"
+          for i in 1 2 3 4 5; do
+            STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
+              -H "apikey: $SUPABASE_KEY" \
+              -H "Authorization: Bearer $SUPABASE_KEY" \
+              "https://dvgglikbahumgfjuzben.supabase.co/rest/v1/app_data?select=key&limit=1")
+            echo "Status HTTP: $STATUS"
+            test "$STATUS" = "200"
+            sleep 5
+          done
 
       - name: Manter o workflow ativo
         env:
