@@ -19,7 +19,6 @@ jobs:
           for i in 1 2 3 4 5; do
             STATUS=$(curl -sS -o /dev/null -w "%{http_code}" \
               -H "apikey: $SUPABASE_KEY" \
-              -H "Authorization: Bearer $SUPABASE_KEY" \
               "https://dvgglikbahumgfjuzben.supabase.co/rest/v1/app_data?select=key&limit=1")
             echo "Status HTTP: $STATUS"
             test "$STATUS" = "200"
